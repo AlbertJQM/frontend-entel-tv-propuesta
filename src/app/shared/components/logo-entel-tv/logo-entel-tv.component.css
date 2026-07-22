@@ -1,0 +1,40 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logo__marca {
+  width: 2.55rem;
+  height: 2.55rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark));
+  color: #fff;
+  font-size: 1.15rem;
+  box-shadow: 0 0.8rem 1.6rem rgba(0, 155, 58, 0.24);
+}
+
+.logo__texto strong {
+  display: block;
+  color: var(--app-text);
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.logo__texto b {
+  color: var(--app-primary);
+}
+
+.logo--compacto .logo__marca {
+  width: 2.15rem;
+  height: 2.15rem;
+  font-size: 1rem;
+}
+
+.logo--compacto .logo__texto strong {
+  font-size: 1.05rem;
+}

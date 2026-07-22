@@ -1,0 +1,122 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+:root {
+  --app-bg: #f3f7f5;
+  --app-bg-deep: #eef8f1;
+  --app-surface: #ffffff;
+  --app-surface-strong: #eef6f1;
+  --app-surface-muted: #e7f6ee;
+  --app-border: #c7e6d2;
+  --app-text: #102018;
+  --app-muted: #607468;
+  --app-primary: #009b3a;
+  --app-primary-dark: #007c2f;
+  --app-primary-soft: #e1f7ea;
+  --app-accent: #332187;
+  --app-warning: #f5a000;
+  --app-danger: #ef3d66;
+  --app-danger-soft: #ffe9ef;
+  --app-success: #18c48f;
+  --app-card: #ffffff;
+  --app-shadow: 0 1rem 2.5rem rgba(0, 93, 44, 0.1);
+  --app-green: var(--app-primary);
+  --app-green-dark: var(--app-primary-dark);
+  --app-green-soft: var(--app-primary-soft);
+  --app-purple: var(--app-accent);
+  --app-gray: #81878f;
+  font-family: 'Source Sans Pro', Arial, sans-serif;
+}
+
+html[data-theme='dark'] {
+  --app-bg: #07130d;
+  --app-bg-deep: #091a10;
+  --app-surface: #0f1f16;
+  --app-surface-strong: #142b1e;
+  --app-surface-muted: #123521;
+  --app-border: rgba(119, 214, 155, 0.24);
+  --app-text: #f6fff8;
+  --app-muted: #a7c8b2;
+  --app-primary: #10b957;
+  --app-primary-dark: #07853d;
+  --app-primary-soft: rgba(16, 185, 87, 0.16);
+  --app-accent: #8b61ea;
+  --app-card: #101f16;
+  --app-danger-soft: rgba(239, 61, 102, 0.16);
+  --app-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.3);
+  --app-green: var(--app-primary);
+  --app-green-dark: var(--app-primary-dark);
+  --app-green-soft: var(--app-primary-soft);
+  --app-purple: var(--app-accent);
+  --app-gray: #81878f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: 'Source Sans Pro', Arial, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.titulo-futbol {
+  color: var(--app-text);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+.mdc-text-field--outlined {
+  --mdc-outlined-text-field-outline-color: var(--app-border);
+  --mdc-outlined-text-field-focus-outline-color: var(--app-primary);
+  --mdc-outlined-text-field-label-text-color: var(--app-muted);
+  --mdc-outlined-text-field-input-text-color: var(--app-text);
+  --mdc-outlined-text-field-error-outline-color: var(--app-danger);
+  --mdc-outlined-text-field-error-focus-outline-color: var(--app-danger);
+  --mdc-outlined-text-field-error-label-text-color: var(--app-danger);
+  background: var(--app-surface);
+}
+
+.mat-mdc-form-field-error,
+.mat-mdc-form-field.mat-form-field-invalid .mat-mdc-floating-label {
+  color: var(--app-danger) !important;
+}
+
+.mat-mdc-form-field.mat-form-field-invalid .mdc-text-field--outlined {
+  background: var(--app-danger-soft);
+}
+
+html[data-theme='dark'] .mdc-text-field--outlined {
+  background: #152c1f;
+}
+
+.mat-mdc-radio-button {
+  --mdc-radio-selected-icon-color: var(--app-primary);
+  --mdc-radio-selected-focus-icon-color: var(--app-primary);
+  --mdc-radio-selected-hover-icon-color: var(--app-primary);
+  --mdc-radio-selected-pressed-icon-color: var(--app-primary);
+}

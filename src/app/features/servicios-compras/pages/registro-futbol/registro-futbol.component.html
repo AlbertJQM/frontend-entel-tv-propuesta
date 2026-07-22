@@ -1,0 +1,33 @@
+<app-layout-operacion [config]="config" accionLateralTexto="Conoce tu Código Futbolero" (accionLateral)="abrirCodigoFutbolero()">
+  <form class="registro" [formGroup]="form">
+    <button type="button" class="registro__dialog" (click)="abrirCodigoFutbolero()">Conoce tu Código Futbolero</button>
+    <p class="registro__required">*DATOS OBLIGATORIOS</p>
+    <div class="registro__grid">
+      <mat-form-field appearance="outline">
+        <mat-label>N° de cédula de identidad</mat-label>
+        <input matInput formControlName="documento" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Complemento</mat-label>
+        <input matInput formControlName="complemento" maxlength="2" />
+      </mat-form-field>
+    </div>
+    <mat-form-field appearance="outline">
+      <mat-label>Instancia IPTV, Android Post pago, Internet FTT</mat-label>
+      <input matInput formControlName="instancia" />
+    </mat-form-field>
+    <section class="registro__medio">
+      <strong>Medio de envío de las credenciales de acceso</strong>
+      <mat-radio-group formControlName="medio">
+        <mat-radio-button value="correo">Correo electrónico</mat-radio-button>
+        <mat-radio-button value="movil">Número Móvil Entel</mat-radio-button>
+      </mat-radio-group>
+      <mat-form-field appearance="outline">
+        <mat-label>Correo o móvil</mat-label>
+        <input matInput formControlName="contacto" />
+      </mat-form-field>
+    </section>
+    <app-captcha-placeholder (cambio)="form.controls.captcha.setValue($event)"></app-captcha-placeholder>
+    <app-acciones-formulario textoPrincipal="Suscribir" [deshabilitado]="form.invalid" (principal)="suscribir()" (cancelar)="cancelar()"></app-acciones-formulario>
+  </form>
+</app-layout-operacion>

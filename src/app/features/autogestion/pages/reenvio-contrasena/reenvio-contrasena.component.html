@@ -1,0 +1,18 @@
+<app-layout-operacion [config]="config">
+  <form class="reenvio" [formGroup]="form">
+    <header>
+      <h1>¡Hola!</h1>
+      <p>Te reenviaremos tu contraseña</p>
+    </header>
+    <section class="mensaje">
+      Será enviada al <strong>correo electrónico</strong> y/o <strong>teléfono móvil</strong> que registraste cuando solicitaste la suscripción al servicio de App Entel TV Smart
+    </section>
+    <p class="reenvio__required">*DATOS OBLIGATORIOS</p>
+    <mat-form-field appearance="outline">
+      <mat-label>Usuario</mat-label>
+      <input matInput formControlName="usuario" />
+    </mat-form-field>
+    <app-captcha-placeholder (cambio)="form.controls.captcha.setValue($event)"></app-captcha-placeholder>
+    <app-acciones-formulario textoPrincipal="Reenviar" [deshabilitado]="form.invalid" (principal)="reenviar()" (cancelar)="cancelar()"></app-acciones-formulario>
+  </form>
+</app-layout-operacion>

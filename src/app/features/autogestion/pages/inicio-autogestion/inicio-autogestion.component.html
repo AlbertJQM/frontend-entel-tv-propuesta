@@ -1,0 +1,157 @@
+<section class="cuenta">
+  <header class="cuenta__header">
+    <h1 class="titulo-futbol">Autogestiona tu cuenta</h1>
+    <p>Administra tu cuenta de manera rapida y segura</p>
+  </header>
+
+  <nav class="cuenta__tabs" aria-label="Opciones de autogestion">
+    <button *ngFor="let opcion of opciones" type="button" [class.is-active]="seccionActiva === opcion.id" (click)="cambiarSeccion(opcion.id)">
+      <span><mat-icon>{{ opcion.icono }}</mat-icon></span>
+      {{ opcion.titulo }}
+    </button>
+  </nav>
+
+  <mat-card class="cuenta__panel" appearance="outlined" [@cambioPanel]="seccionActiva + '-' + pasoActual">
+    <div class="cuenta__steps">
+      <span [class.is-active]="pasoActual === 1" [class.is-done]="pasoActual > 1">1</span>
+      <b></b>
+      <span [class.is-active]="pasoActual === 2">2</span>
+    </div>
+
+    <form *ngIf="pasoActual === 1 && seccionActiva !== 'reenvio'" [formGroup]="credencialesForm" class="panel-form panel-form--login">
+      <p class="panel-form__required">*DATOS OBLIGATORIOS</p>
+      <mat-form-field appearance="outline">
+        <mat-label>Usuario</mat-label>
+        <input matInput formControlName="usuario" />
+        <mat-error>El usuario es obligatorio.</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Contrasena</mat-label>
+        <input matInput type="password" formControlName="contrasena" />
+        <mat-error>La contrasena es obligatoria.</mat-error>
+      </mat-form-field>
+      <app-captcha-placeholder (cambio)="credencialesForm.controls.captcha.setValue($event)"></app-captcha-placeholder>
+      <small class="panel-form__error" *ngIf="credencialesForm.controls.captcha.touched && credencialesForm.controls.captcha.invalid">Completa la verificacion reCAPTCHA.</small>
+      <div class="panel-form__actions">
+        <button mat-flat-button type="button" (click)="continuar()">Ingresar</button>
+      </div>
+    </form>
+
+    <form *ngIf="pasoActual === 1 && seccionActiva === 'reenvio'" [formGroup]="reenvioIngresoForm" class="panel-form panel-form--login">
+      <h2>Hola</h2>
+      <p class="panel-form__lead">Te reenviaremos tu contrasena</p>
+      <p class="panel-form__info">Sera enviada al correo electronico y/o telefono movil que registraste cuando solicitaste la suscripcion al servicio de App Entel TV Smart.</p>
+      <p class="panel-form__required">*DATOS OBLIGATORIOS</p>
+      <mat-form-field appearance="outline">
+        <mat-label>Usuario</mat-label>
+        <input matInput formControlName="usuario" />
+        <mat-error>El usuario es obligatorio.</mat-error>
+      </mat-form-field>
+      <app-captcha-placeholder (cambio)="reenvioIngresoForm.controls.captcha.setValue($event)"></app-captcha-placeholder>
+      <small class="panel-form__error" *ngIf="reenvioIngresoForm.controls.captcha.touched && reenvioIngresoForm.controls.captcha.invalid">Completa la verificacion reCAPTCHA.</small>
+      <div class="panel-form__actions">
+        <button mat-flat-button type="button" (click)="continuar()">Reenviar</button>
+      </div>
+    </form>
+
+    <ng-container *ngIf="pasoActual === 2" [ngSwitch]="seccionActiva">
+      <form *ngSwitchCase="'contrasena'" [formGroup]="contrasenaDetalleForm" class="panel-form">
+        <button mat-stroked-button type="button" class="panel-form__volver" (click)="volverPaso()"><mat-icon>arrow_back</mat-icon> Volver</button>
+        <h2>Hola SOPORTE DE APLICACIONES - MILKA CASTILLO</h2>
+        <p class="panel-form__lead">Puedes cambiar tu contrasena y utilizarla en todos tus dispositivos</p>
+        <section class="panel-form__info">
+          <strong>Te recomendamos</strong>
+          <span>Que la contrasena debe tener mayusculas, minusculas, un valor numerico y una longitud de 8 a 15 caracteres.</span>
+        </section>
+        <p class="panel-form__required">*DATOS OBLIGATORIOS</p>
+        <mat-form-field appearance="outline">
+          <mat-label>Usuario</mat-label>
+          <input matInput formControlName="usuario" readonly />
+          <mat-error>El usuario es obligatorio.</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Contrasena actual</mat-label>
+          <input matInput type="password" formControlName="actual" />
+          <mat-error>La contrasena actual es obligatoria.</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Contrasena nueva</mat-label>
+          <input matInput type="password" formControlName="nueva" />
+          <mat-error>Debe tener al menos 8 caracteres.</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Confirmacion de contrasena</mat-label>
+          <input matInput type="password" formControlName="confirmar" />
+          <mat-error>Confirma la nueva contrasena.</mat-error>
+        </mat-form-field>
+        <div class="panel-form__actions">
+          <button mat-flat-button type="button" (click)="ejecutar('Cambio de contrasena')">Cambiar</button>
+        </div>
+      </form>
+
+      <section *ngSwitchCase="'reenvio'" class="panel-form">
+        <button mat-stroked-button type="button" class="panel-form__volver" (click)="volverPaso()"><mat-icon>arrow_back</mat-icon> Volver</button>
+        <h2>Reenvio de contrasena</h2>
+        <p class="panel-form__lead">Paso 2 pendiente de definir.</p>
+        <p class="panel-form__info">El formulario ya deja listo el usuario validado y el token reCAPTCHA para conectar el flujo final cuando se confirme el comportamiento.</p>
+        <div class="panel-form__actions">
+          <button mat-flat-button type="button" (click)="ejecutar('Reenvio de contrasena')">Finalizar</button>
+        </div>
+      </section>
+
+      <form *ngSwitchCase="'licencias'" [formGroup]="licenciasDetalleForm" class="panel-form">
+        <button mat-stroked-button type="button" class="panel-form__volver" (click)="volverPaso()"><mat-icon>arrow_back</mat-icon> Volver</button>
+        <h2>Hola SOPORTE DE APLICACIONES - MILKA CASTILLO</h2>
+        <p class="panel-form__lead">Puedes hacer el cambio de licencias</p>
+        <p class="panel-form__info">Cambia la distribucion de la cantidad de licencias asignadas por tipo de dispositivos. Una vez realizada, ingresa nuevamente a la App Entel TV Smart.</p>
+        <div class="licencias">
+          <label>
+            <span>Cantidad de dispositivos moviles y/o web browser</span>
+            <b>{{ licenciasDetalleForm.controls.moviles.value }}</b>
+            <button type="button" (click)="ajustarLicencias('moviles', 1)">+</button>
+            <button type="button" (click)="ajustarLicencias('moviles', -1)">-</button>
+          </label>
+          <label>
+            <span>Numero de dispositivos Android TV</span>
+            <b>{{ licenciasDetalleForm.controls.android.value }}</b>
+            <button type="button" (click)="ajustarLicencias('android', 1)">+</button>
+            <button type="button" (click)="ajustarLicencias('android', -1)">-</button>
+          </label>
+        </div>
+        <small class="panel-form__error" *ngIf="licenciasDetalleForm.invalid">La cantidad de licencias debe ser valida.</small>
+        <div class="panel-form__actions">
+          <button mat-flat-button type="button" (click)="ejecutar('Cambio de licencias')">Modificar</button>
+        </div>
+      </form>
+
+      <section *ngSwitchCase="'dispositivos'" class="panel-form">
+        <button mat-stroked-button type="button" class="panel-form__volver" (click)="volverPaso()"><mat-icon>arrow_back</mat-icon> Volver</button>
+        <h2>Hola SOPORTE DE APLICACIONES - MILKA CASTILLO</h2>
+        <p class="panel-form__lead">Estos son tus dispositivos</p>
+        <strong class="usuario-badge">Usuario: A50083</strong>
+        <div class="plan-table">
+          <b>Plan</b>
+          <b>Vigencia</b>
+          <span>Total 1000</span>
+          <span>15 Jul 2025</span>
+        </div>
+        <div class="licencia-resumen">
+          <article><span>Cantidad de licencias movil y/o web Browser</span><b>2 licencias</b></article>
+          <article><span>Cantidad de licencias Android TV</span><b>2 licencias</b></article>
+        </div>
+        <article *ngFor="let dispositivo of dispositivos" class="dispositivo">
+          <span>{{ dispositivo.nombre }}</span>
+          <small>{{ dispositivo.licencia }}</small>
+          <button mat-stroked-button color="warn" type="button">Eliminar</button>
+        </article>
+      </section>
+    </ng-container>
+  </mat-card>
+
+  <app-modal-estado
+    [abierto]="modalAbierto"
+    [titulo]="modalTitulo"
+    [mensaje]="modalMensaje"
+    (cerrar)="modalAbierto = false">
+  </app-modal-estado>
+</section>

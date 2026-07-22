@@ -1,0 +1,263 @@
+.cuenta {
+  width: min(100%, 980px);
+  display: grid;
+  gap: 1.4rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.cuenta h1,
+.cuenta h2,
+.cuenta h3,
+.cuenta p {
+  margin: 0;
+}
+
+.cuenta__header,
+.panel-form__info,
+.dispositivo small {
+  text-align: center;
+  color: var(--app-muted);
+}
+
+.cuenta__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.cuenta__tabs button {
+  min-height: 3.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.7rem;
+  background: var(--app-card);
+  color: var(--app-muted);
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cuenta__tabs button.is-active,
+.cuenta__steps span.is-active,
+.cuenta__steps span.is-done,
+.licencias button,
+.usuario-badge {
+  background: var(--app-primary);
+  color: #fff;
+}
+
+.cuenta__tabs span {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--app-primary) 14%, transparent);
+  color: var(--app-primary);
+}
+
+.cuenta__panel {
+  display: grid !important;
+  gap: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+  border-color: var(--app-border) !important;
+  border-radius: 0.9rem !important;
+  background: var(--app-card) !important;
+  color: var(--app-text);
+}
+
+.cuenta__steps {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, 8rem) auto;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cuenta__steps span {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--app-primary) 22%, var(--app-card));
+  color: var(--app-primary);
+  font-weight: 900;
+}
+
+.cuenta__steps b {
+  height: 2px;
+  background: var(--app-primary);
+}
+
+.panel-form {
+  width: min(100%, 48rem);
+  display: grid;
+  gap: 1rem;
+  margin: 0 auto;
+}
+
+.panel-form--login {
+  min-height: 24rem;
+  align-content: center;
+}
+
+.panel-form h2 {
+  color: var(--app-primary);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.panel-form__lead,
+.panel-form__info strong,
+.licencias b,
+.plan-table b,
+.licencia-resumen b {
+  color: var(--app-primary);
+}
+
+.panel-form__lead {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.panel-form__required,
+.dispositivo span {
+  font-weight: 900;
+}
+
+.panel-form__info,
+.licencia-resumen article,
+.dispositivo {
+  border: 1px solid var(--app-border);
+  border-radius: 0.65rem;
+  background: var(--app-surface-muted);
+}
+
+.panel-form__info {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+}
+
+.panel-form__actions {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.panel-form__actions button {
+  min-height: 3.2rem;
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark)) !important;
+  color: #fff !important;
+  text-transform: uppercase;
+}
+
+.panel-form__volver {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  border-color: var(--app-primary) !important;
+  background: var(--app-primary-soft) !important;
+  color: var(--app-primary) !important;
+  font-weight: 900;
+}
+
+.panel-form__error {
+  justify-self: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.45rem;
+  background: var(--app-danger-soft);
+  color: var(--app-danger);
+  font-weight: 900;
+}
+
+.licencias,
+.licencia-resumen {
+  display: grid;
+  gap: 1rem;
+}
+
+.licencias label,
+.dispositivo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4rem 2.4rem 2.4rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.licencias button {
+  height: 2.4rem;
+  border: 0;
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.usuario-badge {
+  width: max-content;
+  justify-self: center;
+  padding: 1rem 1.8rem;
+  border-radius: 0.65rem;
+  font-size: 1.5rem;
+}
+
+.plan-table,
+.licencia-resumen article {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.plan-table {
+  border-top: 1px solid var(--app-primary);
+  border-bottom: 1px solid var(--app-primary);
+}
+
+.plan-table > *,
+.licencia-resumen article {
+  padding: 0.9rem 1rem;
+}
+
+.plan-table b {
+  text-align: center;
+}
+
+.licencia-resumen {
+  justify-items: center;
+}
+
+.licencia-resumen article {
+  width: min(100%, 30rem);
+  align-items: center;
+  gap: 1rem;
+}
+
+.licencia-resumen b {
+  border-left: 1px solid var(--app-primary);
+  padding-left: 1rem;
+}
+
+.dispositivo {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+}
+
+@media (max-width: 740px) {
+  .cuenta__tabs,
+  .licencias label,
+  .licencia-resumen article,
+  .dispositivo {
+    grid-template-columns: 1fr;
+  }
+
+  .licencia-resumen b {
+    border-left: 0;
+    border-top: 1px solid var(--app-primary);
+    padding: 0.8rem 0 0;
+  }
+}

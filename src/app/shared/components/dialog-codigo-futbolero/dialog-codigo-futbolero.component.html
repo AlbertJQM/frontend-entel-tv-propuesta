@@ -1,0 +1,25 @@
+<section class="dialog-codigo">
+  <h2 mat-dialog-title>¡Conoce tu Código Futbolero!</h2>
+  <form [formGroup]="form" mat-dialog-content>
+    <p>*DATOS OBLIGATORIOS</p>
+    <div class="dialog-codigo__grid">
+      <mat-form-field appearance="outline">
+        <mat-label>N° de cédula de identidad</mat-label>
+        <input matInput formControlName="documento" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Complemento</mat-label>
+        <input matInput formControlName="complemento" maxlength="2" />
+      </mat-form-field>
+    </div>
+    <mat-form-field appearance="outline">
+      <mat-label>Número de instancia IPTV, Android TV o FTT Postpago</mat-label>
+      <input matInput formControlName="instancia" />
+    </mat-form-field>
+    <app-captcha-placeholder (cambio)="form.controls.captcha.setValue($event)"></app-captcha-placeholder>
+  </form>
+  <div mat-dialog-actions align="end">
+    <button mat-flat-button class="dialog-codigo__primary" (click)="reenviar()" [disabled]="form.invalid">Reenvío</button>
+    <button mat-flat-button class="dialog-codigo__secondary" (click)="cerrar()">Cancelar</button>
+  </div>
+</section>

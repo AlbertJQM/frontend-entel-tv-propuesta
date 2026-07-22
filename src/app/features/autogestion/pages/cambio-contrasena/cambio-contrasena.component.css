@@ -1,0 +1,43 @@
+.detalle-form {
+  display: grid;
+  gap: 1.2rem;
+  width: min(100%, 48rem);
+  margin: 3.8rem auto 0;
+}
+
+.detalle-form header,
+.recomendacion {
+  border-bottom: 1px solid var(--app-green);
+  padding-bottom: 1rem;
+}
+
+.detalle-form h1,
+.detalle-form p {
+  margin: 0;
+}
+
+.detalle-form h1 {
+  color: var(--app-green);
+  font-size: clamp(1.75rem, 3.6vw, 2.2rem);
+  line-height: 1.25;
+}
+
+.detalle-form header p {
+  margin-top: 1rem;
+  color: var(--app-green);
+  font-size: 1.25rem;
+}
+
+.recomendacion {
+  display: grid;
+  gap: 0.65rem;
+  color: var(--app-text);
+}
+
+.recomendacion strong {
+  color: var(--app-green);
+}
+
+.detalle-form__required {
+  font-weight: 800;
+}

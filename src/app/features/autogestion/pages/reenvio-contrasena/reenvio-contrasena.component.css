@@ -1,0 +1,43 @@
+.reenvio {
+  display: grid;
+  gap: 1.35rem;
+  width: min(100%, 48rem);
+  margin: 3.8rem auto 0;
+}
+
+.reenvio h1,
+.reenvio p {
+  margin: 0;
+}
+
+.reenvio header,
+.mensaje {
+  border-bottom: 1px solid var(--app-green);
+  padding-bottom: 1rem;
+}
+
+.reenvio h1,
+.reenvio header p {
+  color: var(--app-green);
+}
+
+.reenvio h1 {
+  font-size: 2rem;
+}
+
+.reenvio header p {
+  margin-top: 1rem;
+  font-size: 1.4rem;
+}
+
+.mensaje {
+  text-align: center;
+}
+
+.mensaje strong {
+  color: var(--app-green);
+}
+
+.reenvio__required {
+  font-weight: 800;
+}

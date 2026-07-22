@@ -1,0 +1,18 @@
+<section class="inicio-servicios">
+  <header class="inicio-servicios__hero">
+    <span>⚽</span>
+    <h1>Unete a la pasion del futbol</h1>
+    <p>Elige una operacion de Entel TV y continua con el flujo correspondiente.</p>
+  </header>
+
+  <div class="inicio-servicios__stats">
+    <article *ngFor="let stat of stats">
+      <strong>{{ stat.valor }}</strong>
+      <span>{{ stat.texto }}</span>
+    </article>
+  </div>
+
+  <div class="inicio-servicios__grid">
+    <app-opcion-card *ngFor="let opcion of opciones" [opcion]="opcion"></app-opcion-card>
+  </div>
+</section>

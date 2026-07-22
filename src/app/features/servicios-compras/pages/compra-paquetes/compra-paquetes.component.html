@@ -1,0 +1,32 @@
+<section class="mundial">
+  <header class="mundial__banner">
+    <span>🏆</span>
+    <h1 class="titulo-futbol">Disfruta los paquetes mundial</h1>
+    <p>Usando tu tarjeta prepago de Bs10 o Bs30</p>
+  </header>
+
+  <div class="mundial__grid">
+    <mat-card *ngFor="let paquete of paquetes; let i = index" class="mundial-card" [class.is-featured]="i === 1" appearance="outlined">
+      <span *ngIf="i === 1" class="mundial-card__tag">Top</span>
+      <mat-card-header>
+        <span class="mundial-card__icon">{{ i === 0 ? '⚽' : i === 1 ? '🏆' : '🎫' }}</span>
+        <mat-card-title>{{ paquete.nombre }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <strong>{{ paquete.precio }}</strong>
+        <small>x {{ paquete.dias }} dias</small>
+        <p>{{ paquete.canales }} canales de futbol incluidos para disfrutar el mundial desde la App Entel TV Smart.</p>
+        <span class="mundial-card__badge">{{ paquete.accesos }}</span>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-flat-button type="button" (click)="comprar(paquete)">
+          Comprar paquete
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <p class="mundial__nota">
+    *Navegacion ilimitada de uso en la App Entel TV Smart, disponible unicamente en el movil registrado en Registro Paquetes de Futbol.
+  </p>
+</section>

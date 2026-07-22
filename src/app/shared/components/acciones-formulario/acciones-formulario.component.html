@@ -1,0 +1,6 @@
+<div class="acciones">
+  <button type="button" class="acciones__principal" [disabled]="deshabilitado" (click)="principal.emit()">
+    {{ textoPrincipal }}
+  </button>
+  <button type="button" class="acciones__secundario" (click)="cancelar.emit()">Cancelar</button>
+</div>

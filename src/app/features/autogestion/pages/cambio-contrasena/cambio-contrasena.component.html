@@ -1,0 +1,34 @@
+<app-layout-operacion [config]="config">
+  <form class="detalle-form" [formGroup]="form">
+    <header>
+      <h1>¡Hola SOPORTE DE APLICACIONES - MILKA CASTILLO!</h1>
+      <p>Puedes cambiar tu contraseña y utilizarla en todos tus dispositivos</p>
+    </header>
+
+    <section class="recomendacion">
+      <strong>Te recomendamos</strong>
+      <p>Que la contraseña debe tener mayúsculas, minúsculas, un valor numérico y una longitud de 8 a 15 caracteres.</p>
+    </section>
+
+    <p class="detalle-form__required">*DATOS OBLIGATORIOS</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Usuario</mat-label>
+      <input matInput formControlName="usuario" readonly />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña actual</mat-label>
+      <input matInput type="password" formControlName="actual" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña nueva</mat-label>
+      <input matInput type="password" formControlName="nueva" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Confirmación de Contraseña</mat-label>
+      <input matInput type="password" formControlName="confirmacion" />
+    </mat-form-field>
+
+    <app-acciones-formulario textoPrincipal="Cambiar" [deshabilitado]="form.invalid" (principal)="cambiar()" (cancelar)="cancelar()"></app-acciones-formulario>
+  </form>
+</app-layout-operacion>

@@ -1,0 +1,46 @@
+<section class="compras">
+  <header>
+    <span>⌕</span>
+    <h1 class="titulo-futbol">Vigencia y detalle de compras</h1>
+    <p>Historial completo de tus paquetes y suscripciones</p>
+  </header>
+
+  <mat-card class="compras__consulta" appearance="outlined">
+    <form [formGroup]="consultaForm">
+      <mat-form-field appearance="outline">
+        <mat-label>Instancia, Android, movil Entel o usuario</mat-label>
+        <input matInput formControlName="instancia" />
+      </mat-form-field>
+      <app-captcha-placeholder (cambio)="consultaForm.controls.captcha.setValue($event)"></app-captcha-placeholder>
+      <app-acciones-formulario textoPrincipal="Consultar" [deshabilitado]="consultaForm.invalid" (principal)="consultar()" (cancelar)="cancelar()"></app-acciones-formulario>
+    </form>
+  </mat-card>
+
+  <div class="compras__metricas">
+    <mat-card *ngFor="let metrica of metricas" appearance="outlined">
+      <span>{{ metrica.icono }}</span>
+      <strong>{{ metrica.valor }}</strong>
+      <small>{{ metrica.texto }}</small>
+    </mat-card>
+  </div>
+
+  <mat-card class="compras__tabla" appearance="outlined">
+    <h2>Historial de compras</h2>
+    <div class="compras__head">
+      <strong>Pedido</strong>
+      <strong>Plan</strong>
+      <strong>Fecha compra</strong>
+      <strong>Vigencia hasta</strong>
+      <strong>Monto</strong>
+      <strong>Estado</strong>
+    </div>
+    <div class="compras__row" *ngFor="let compra of compras">
+      <span>{{ compra.pedido }}</span>
+      <b>{{ compra.plan }}</b>
+      <span>{{ compra.compra }}</span>
+      <span>{{ compra.vigencia }}</span>
+      <b>{{ compra.monto }}</b>
+      <em [class.is-off]="compra.estado === 'Vencido'">{{ compra.estado }}</em>
+    </div>
+  </mat-card>
+</section>

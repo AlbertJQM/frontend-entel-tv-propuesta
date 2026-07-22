@@ -1,0 +1,137 @@
+.compras {
+  width: min(100%, 980px);
+  display: grid;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) 1rem;
+}
+
+.compras header {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.compras header > span {
+  font-size: 2.6rem;
+}
+
+.compras h1,
+.compras h2,
+.compras p {
+  margin: 0;
+}
+
+.compras p {
+  color: var(--app-muted);
+  font-size: 1.15rem;
+}
+
+.compras__consulta {
+  padding: 1rem !important;
+  border-color: var(--app-border) !important;
+  border-radius: 0.9rem !important;
+  background: var(--app-card) !important;
+  box-shadow: var(--app-shadow);
+}
+
+.compras__consulta form {
+  display: grid;
+  gap: 1rem;
+}
+
+.compras__metricas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.compras__metricas mat-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  border-color: var(--app-border) !important;
+  border-radius: 0.9rem !important;
+  background: var(--app-card) !important;
+}
+
+.compras__metricas strong {
+  color: var(--app-primary);
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+.compras__metricas small {
+  color: var(--app-muted);
+}
+
+.compras__tabla {
+  overflow: hidden;
+  padding: 0 !important;
+  border-color: var(--app-border) !important;
+  border-radius: 0.9rem !important;
+  background: var(--app-card) !important;
+  box-shadow: var(--app-shadow);
+}
+
+.compras__tabla h2 {
+  padding: 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.compras__head,
+.compras__row {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1.1fr 1.2fr 0.8fr 0.8fr;
+  gap: 0;
+  align-items: center;
+}
+
+.compras__head {
+  background: var(--app-surface-muted);
+  color: var(--app-muted);
+  text-transform: uppercase;
+}
+
+.compras__head > *,
+.compras__row > * {
+  padding: 0.9rem 1.2rem;
+}
+
+.compras__row:nth-child(odd) {
+  background: color-mix(in srgb, var(--app-primary) 8%, transparent);
+}
+
+.compras__row span {
+  color: var(--app-muted);
+}
+
+.compras__row em {
+  width: max-content;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.4rem;
+  background: rgba(24, 196, 143, 0.14);
+  color: var(--app-success);
+  font-style: normal;
+  font-weight: 900;
+}
+
+.compras__row em.is-off {
+  background: rgba(239, 61, 102, 0.14);
+  color: var(--app-danger);
+}
+
+@media (max-width: 900px) {
+  .compras__metricas,
+  .compras__head,
+  .compras__row {
+    grid-template-columns: 1fr;
+  }
+
+  .compras__head {
+    display: none;
+  }
+}

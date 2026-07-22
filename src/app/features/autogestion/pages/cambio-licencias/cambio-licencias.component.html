@@ -1,0 +1,32 @@
+<app-layout-operacion [config]="config">
+  <form class="licencias" [formGroup]="form">
+    <header>
+      <h1>¡Hola SOPORTE DE APLICACIONES - MILKA CASTILLO!</h1>
+      <p>Puedes hacer el cambio de licencias</p>
+    </header>
+
+    <section class="licencias__nota">
+      Cambia la distribución de la <strong>cantidad de licencias</strong> asignadas por tipo de dispositivos. Una vez realizada, ingresa nuevamente a la App Entel TV Smart.
+    </section>
+
+    <div class="licencias__fila">
+      <label>Cantidad de dispositivos móviles y/o web browser</label>
+      <div class="licencias__stepper">
+        <span>{{ form.controls.moviles.value }}</span>
+        <button type="button" (click)="cambiar('moviles', 1)">⌃</button>
+        <button type="button" (click)="cambiar('moviles', -1)">⌄</button>
+      </div>
+    </div>
+
+    <div class="licencias__fila">
+      <label>Número de dispositivos Android TV</label>
+      <div class="licencias__stepper">
+        <span>{{ form.controls.android.value }}</span>
+        <button type="button" (click)="cambiar('android', 1)">⌃</button>
+        <button type="button" (click)="cambiar('android', -1)">⌄</button>
+      </div>
+    </div>
+
+    <app-acciones-formulario textoPrincipal="Modificar" [deshabilitado]="form.invalid" (principal)="modificar()" (cancelar)="cancelar()"></app-acciones-formulario>
+  </form>
+</app-layout-operacion>

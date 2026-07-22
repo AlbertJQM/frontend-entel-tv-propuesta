@@ -1,0 +1,9 @@
+<section *ngIf="abierto" class="modal-estado" role="dialog" aria-modal="true" [attr.aria-busy]="esCarga">
+  <div class="modal-estado__card">
+    <mat-spinner *ngIf="esCarga" diameter="48"></mat-spinner>
+    <span *ngIf="!esCarga" class="modal-estado__icono">i</span>
+    <h2>{{ titulo }}</h2>
+    <p>{{ mensaje }}</p>
+    <button *ngIf="!esCarga" mat-flat-button type="button" (click)="cerrar.emit()">{{ textoBoton }}</button>
+  </div>
+</section>

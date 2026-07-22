@@ -1,0 +1,243 @@
+.operacion {
+  width: min(100%, 1280px);
+  min-height: calc(100vh - 6rem);
+  display: grid;
+  grid-template-columns: minmax(19rem, 26rem) minmax(0, 1fr);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--app-green);
+  border-radius: 1.35rem;
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+}
+
+.operacion__lateral {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 2rem;
+  min-height: 100%;
+  padding: 0 2rem 2rem;
+  background: var(--app-green);
+  color: #fff;
+}
+
+.operacion__logo {
+  min-width: 12rem;
+  display: grid;
+  place-items: center;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0 0 1rem 1rem;
+  background: #fff;
+}
+
+.operacion__icono {
+  width: 5.2rem;
+  height: 5.2rem;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.operacion__icono::before {
+  content: "⚙";
+  font-size: 4rem;
+  color: #fff;
+  text-shadow: 0.18rem 0.18rem 0 var(--app-purple);
+}
+
+.operacion__icono[data-icono='football']::before {
+  content: "●";
+}
+
+.operacion__icono[data-icono='wallet']::before {
+  content: "$";
+}
+
+.operacion__icono[data-icono='search']::before {
+  content: "⌕";
+}
+
+.operacion__icono[data-icono='check']::before {
+  content: "✓";
+}
+
+.operacion__icono[data-icono='device']::before {
+  content: "▣";
+}
+
+.operacion__titulo {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.operacion__titulo strong {
+  max-width: 17rem;
+  font-size: clamp(1.5rem, 2.8vw, 1.9rem);
+  line-height: 1.05;
+}
+
+.operacion__titulo span {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.operacion__pasos {
+  display: grid;
+  gap: 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.operacion__pasos li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem;
+  opacity: 0.72;
+}
+
+.operacion__pasos li + li::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  bottom: calc(100% - 0.05rem);
+  width: 2px;
+  height: 1.45rem;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.operacion__pasos span {
+  width: 1.85rem;
+  height: 1.85rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--app-green-dark);
+  font-weight: 900;
+}
+
+.operacion__pasos .is-active,
+.operacion__pasos .is-done {
+  opacity: 1;
+}
+
+.operacion__pasos .is-active span,
+.operacion__pasos .is-done span {
+  background: #fff;
+  color: var(--app-green);
+}
+
+.operacion__pasos strong {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.operacion__accion-lateral {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+  padding: 0.55rem 0.7rem 0.55rem 1.4rem;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.operacion__accion-lateral b {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--app-green);
+  font-size: 1.7rem;
+}
+
+.operacion__contenido {
+  position: relative;
+  padding: clamp(1.3rem, 3vw, 2rem) clamp(1.25rem, 6vw, 6rem);
+}
+
+.operacion__volver {
+  position: absolute;
+  top: 1.4rem;
+  right: clamp(1rem, 4vw, 3.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--app-green);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.operacion__volver span {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .operacion {
+    grid-template-columns: 1fr;
+  }
+
+  .operacion__lateral {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem 1rem;
+  }
+
+  .operacion__logo,
+  .operacion__pasos,
+  .operacion__accion-lateral {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .operacion__icono {
+    width: 3.7rem;
+    height: 3.7rem;
+  }
+
+  .operacion__icono::before {
+    font-size: 2.6rem;
+  }
+
+  .operacion__titulo {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .operacion__pasos {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .operacion__pasos li + li::before {
+    display: none;
+  }
+
+  .operacion__contenido {
+    padding-top: 4.8rem;
+  }
+}

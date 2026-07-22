@@ -1,0 +1,8 @@
+<a class="opcion-card" [routerLink]="opcion.ruta">
+  <span class="opcion-card__icono" [attr.data-icono]="opcion.icono"></span>
+  <span class="opcion-card__texto">
+    <small>{{ opcion.etiqueta }}</small>
+    <strong>{{ opcion.titulo }}</strong>
+    <span>{{ opcion.subtitulo }}</span>
+  </span>
+</a>

@@ -1,0 +1,117 @@
+.dispositivos {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100%, 52rem);
+  margin: 3.8rem auto 0;
+}
+
+.dispositivos h1,
+.dispositivos p {
+  margin: 0;
+}
+
+.dispositivos h1,
+.dispositivos header p {
+  color: var(--app-green);
+}
+
+.dispositivos h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+  line-height: 1.25;
+}
+
+.dispositivos header p {
+  margin-top: 1rem;
+  font-size: 1.35rem;
+}
+
+.dispositivos__usuario {
+  justify-self: center;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  background: var(--app-green);
+  color: #fff;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.dispositivos__tabla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--app-green);
+  color: var(--app-green);
+}
+
+.dispositivos__tabla > * {
+  padding: 0.75rem 1rem;
+}
+
+.dispositivos__resumen {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.dispositivos__resumen article,
+.dispositivos__cards article {
+  width: min(100%, 28rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  border-radius: 0.6rem;
+  background: var(--app-surface-strong);
+}
+
+.dispositivos__resumen article strong {
+  border-left: 1px solid var(--app-green);
+  padding-left: 1rem;
+  color: var(--app-green);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.dispositivos__cards {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+.dispositivos__cards article {
+  border-left: 0.75rem solid var(--app-green);
+}
+
+.dispositivos__cards span,
+.dispositivos__cards small {
+  font-size: 0.78rem;
+}
+
+.dispositivos__cards strong {
+  border-left: 1px solid var(--app-green);
+  padding-left: 1rem;
+  color: var(--app-green);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.dispositivos__cards button {
+  border: 0;
+  background: transparent;
+  color: var(--app-green);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .dispositivos__resumen article,
+  .dispositivos__cards article {
+    grid-template-columns: 1fr;
+  }
+
+  .dispositivos__resumen article strong,
+  .dispositivos__cards strong {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

@@ -1,0 +1,173 @@
+.mundial {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.2rem);
+}
+
+.mundial__banner {
+  min-height: 14rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 0 0 1.1rem 1.1rem;
+  background:
+    linear-gradient(rgba(9, 70, 110, 0.68), rgba(9, 70, 110, 0.68)),
+    radial-gradient(circle at 72% 10%, rgba(255, 255, 255, 0.24), transparent 10rem),
+    linear-gradient(135deg, #096296, #0d1829);
+  color: #fff;
+  text-align: center;
+}
+
+.mundial__banner span {
+  font-size: 3rem;
+}
+
+.mundial__banner h1,
+.mundial__banner p {
+  margin: 0;
+}
+
+.mundial__banner h1 {
+  color: #fff;
+  font-size: clamp(2.1rem, 5vw, 3.3rem);
+  text-transform: uppercase;
+}
+
+.mundial__banner b {
+  color: var(--app-warning);
+}
+
+.mundial__banner p {
+  color: #d9efff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.mundial__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.mundial-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+  border-color: var(--app-border) !important;
+  border-radius: 0.9rem !important;
+  background: var(--app-card) !important;
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+}
+
+.mundial-card.is-featured {
+  border-color: var(--app-primary) !important;
+  box-shadow: 0 0 0 1px var(--app-primary), var(--app-shadow);
+}
+
+.mundial-card__tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4.2rem;
+  padding: 0.4rem 0;
+  transform: rotate(45deg) translate(1.1rem, -0.7rem);
+  background: var(--app-primary);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mundial-card__icon {
+  font-size: 2.2rem;
+}
+
+.mundial-card mat-card-title {
+  color: var(--app-primary);
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.mundial-card mat-card-content {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.2rem;
+}
+
+.mundial-card strong {
+  color: var(--app-text);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.mundial-card small,
+.mundial-card p {
+  color: var(--app-muted);
+}
+
+.mundial-card p {
+  min-height: 3rem;
+  margin: 0;
+}
+
+.mundial__nota {
+  max-width: 44rem;
+  margin: 0 auto;
+  color: var(--app-muted);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.mundial-card__badge {
+  width: max-content;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--app-warning) 60%, transparent);
+  border-radius: 0.4rem;
+  background: rgba(245, 160, 0, 0.12);
+  color: var(--app-warning);
+  font-weight: 900;
+}
+
+.mundial-card:nth-child(3) .mundial-card__badge {
+  border-color: color-mix(in srgb, var(--app-danger) 60%, transparent);
+  background: rgba(239, 61, 102, 0.14);
+  color: var(--app-danger);
+}
+
+.mundial-card mat-card-actions {
+  padding: 1rem 0 0;
+}
+
+.mundial-card button {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.55rem;
+  background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark)) !important;
+  color: #fff !important;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.mundial-card:first-child button {
+  background: linear-gradient(135deg, var(--app-warning), #cf8500) !important;
+}
+
+.mundial-card:nth-child(3) button {
+  background: linear-gradient(135deg, var(--app-danger), #c82b50) !important;
+}
+
+@media (max-width: 900px) {
+  .mundial__grid {
+    grid-template-columns: 1fr;
+  }
+}

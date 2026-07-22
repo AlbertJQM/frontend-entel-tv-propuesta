@@ -1,0 +1,23 @@
+<app-layout-operacion [config]="config">
+  <form class="form-page" [formGroup]="form">
+    <p class="form-page__required">*DATOS OBLIGATORIOS</p>
+    <mat-form-field appearance="outline">
+      <mat-label>Usuario</mat-label>
+      <input matInput formControlName="usuario" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña</mat-label>
+      <input matInput type="password" formControlName="contrasena" />
+    </mat-form-field>
+
+    <app-captcha-placeholder (cambio)="form.controls.captcha.setValue($event)"></app-captcha-placeholder>
+
+    <app-acciones-formulario
+      textoPrincipal="Ingresar"
+      [deshabilitado]="form.invalid || cargando"
+      (principal)="ingresar()"
+      (cancelar)="cancelar()">
+    </app-acciones-formulario>
+  </form>
+</app-layout-operacion>

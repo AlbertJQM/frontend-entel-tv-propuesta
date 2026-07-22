@@ -1,0 +1,41 @@
+<app-layout-operacion [config]="config">
+  <form class="numero-form" [formGroup]="form">
+    <p class="numero-form__required">*DATOS OBLIGATORIOS</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombres</mat-label>
+      <input matInput formControlName="nombres" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Apellidos</mat-label>
+      <input matInput formControlName="apellidos" />
+    </mat-form-field>
+
+    <div class="numero-form__grid">
+      <mat-form-field appearance="outline">
+        <mat-label>N° de cedula de identidad</mat-label>
+        <input matInput formControlName="documento" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Complemento</mat-label>
+        <input matInput formControlName="complemento" maxlength="2" />
+      </mat-form-field>
+    </div>
+
+    <section class="numero-form__medio">
+      <strong>Medio de envio de las credenciales de acceso</strong>
+      <mat-radio-group formControlName="medio">
+        <mat-radio-button value="correo">Correo electronico</mat-radio-button>
+        <mat-radio-button value="movil">Numero movil entel</mat-radio-button>
+      </mat-radio-group>
+      <mat-form-field appearance="outline">
+        <mat-label>Correo o movil</mat-label>
+        <input matInput formControlName="contacto" />
+      </mat-form-field>
+    </section>
+
+    <app-captcha-placeholder (cambio)="form.controls.captcha.setValue($event)"></app-captcha-placeholder>
+    <app-acciones-formulario textoPrincipal="Encontrar" [deshabilitado]="form.invalid" (principal)="encontrar()" (cancelar)="cancelar()"></app-acciones-formulario>
+  </form>
+</app-layout-operacion>

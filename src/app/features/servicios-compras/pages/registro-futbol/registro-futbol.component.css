@@ -1,0 +1,50 @@
+.registro {
+  display: grid;
+  gap: 1.2rem;
+  width: min(100%, 52rem);
+  margin: 3.8rem auto 0;
+}
+
+.registro__dialog {
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  color: var(--app-green);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.registro__required {
+  margin: 0;
+  font-weight: 800;
+}
+
+.registro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 0.28fr);
+  gap: 1rem;
+}
+
+.registro__medio {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1fr);
+  gap: 0.8rem 1rem;
+  align-items: center;
+}
+
+.registro__medio strong {
+  grid-column: 1 / -1;
+}
+
+.registro__medio mat-radio-group {
+  display: grid;
+  gap: 0.8rem;
+}
+
+@media (max-width: 720px) {
+  .registro__grid,
+  .registro__medio {
+    grid-template-columns: 1fr;
+  }
+}

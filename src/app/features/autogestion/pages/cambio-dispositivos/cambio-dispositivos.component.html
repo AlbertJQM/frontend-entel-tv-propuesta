@@ -1,0 +1,37 @@
+<app-layout-operacion [config]="config">
+  <section class="dispositivos">
+    <header>
+      <h1>¡Hola SOPORTE DE APLICACIONES - MILKA CASTILLO!</h1>
+      <p>Estos son tus dispositivos</p>
+    </header>
+
+    <strong class="dispositivos__usuario">Usuario: A50083</strong>
+
+    <div class="dispositivos__tabla">
+      <strong>Plan</strong>
+      <strong>Vigencia</strong>
+      <span>Total 1000</span>
+      <span></span>
+    </div>
+
+    <div class="dispositivos__resumen">
+      <article>
+        <span>Cantidad de licencias móvil y/o web Browser</span>
+        <strong>2 licencias</strong>
+      </article>
+      <article>
+        <span>Cantidad de licencias Android TV</span>
+        <strong>2 licencias</strong>
+      </article>
+    </div>
+
+    <div class="dispositivos__cards">
+      <article *ngFor="let dispositivo of dispositivos">
+        <span>DISPOSITIVO</span>
+        <strong>{{ dispositivo.nombre }}</strong>
+        <small>{{ dispositivo.tipo }}</small>
+        <button type="button" (click)="eliminar(dispositivo)" aria-label="Eliminar dispositivo">⌫</button>
+      </article>
+    </div>
+  </section>
+</app-layout-operacion>

@@ -1,0 +1,82 @@
+.licencias {
+  display: grid;
+  gap: 1.6rem;
+  width: min(100%, 52rem);
+  margin: 3.8rem auto 0;
+}
+
+.licencias h1,
+.licencias p {
+  margin: 0;
+}
+
+.licencias h1,
+.licencias header p {
+  color: var(--app-green);
+}
+
+.licencias h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.25rem);
+  line-height: 1.25;
+}
+
+.licencias header p {
+  margin-top: 1rem;
+  font-size: 1.35rem;
+}
+
+.licencias header,
+.licencias__nota {
+  border-bottom: 1px solid var(--app-green);
+  padding-bottom: 1rem;
+}
+
+.licencias__nota {
+  text-align: center;
+}
+
+.licencias__nota strong {
+  color: var(--app-green);
+}
+
+.licencias__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.licencias__fila label {
+  font-size: 1.25rem;
+}
+
+.licencias__stepper {
+  display: grid;
+  grid-template-columns: 4rem 2.4rem;
+  grid-template-rows: repeat(2, 1.8rem);
+  overflow: hidden;
+  border: 1px solid var(--app-green);
+  border-radius: 0.5rem;
+  background: var(--app-surface);
+}
+
+.licencias__stepper span {
+  grid-row: 1 / -1;
+  display: grid;
+  place-items: center;
+  color: var(--app-text);
+}
+
+.licencias__stepper button {
+  border: 0;
+  background: var(--app-green);
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .licencias__fila {
+    grid-template-columns: 1fr;
+  }
+}

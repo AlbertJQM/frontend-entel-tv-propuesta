@@ -1,0 +1,34 @@
+<section class="operacion">
+  <aside class="operacion__lateral">
+    <div class="operacion__logo">
+      <app-logo-entel-tv [compacto]="true"></app-logo-entel-tv>
+    </div>
+
+    <span class="operacion__icono" [attr.data-icono]="config.icono"></span>
+
+    <div class="operacion__titulo">
+      <strong>{{ config.titulo }}</strong>
+      <span *ngIf="config.subtitulo">{{ config.subtitulo }}</span>
+    </div>
+
+    <ol class="operacion__pasos">
+      <li *ngFor="let paso of config.pasos; let i = index" [class.is-active]="paso.activo" [class.is-done]="paso.completado">
+        <span>{{ i + 1 }}</span>
+        <strong>{{ paso.etiqueta }}</strong>
+      </li>
+    </ol>
+
+    <button *ngIf="accionLateralTexto" type="button" class="operacion__accion-lateral" (click)="accionLateral.emit()">
+      {{ accionLateralTexto }}
+      <b>↗</b>
+    </button>
+  </aside>
+
+  <main class="operacion__contenido">
+    <a class="operacion__volver" [routerLink]="config.volverA">
+      <span>‹</span>
+      volver
+    </a>
+    <ng-content></ng-content>
+  </main>
+</section>

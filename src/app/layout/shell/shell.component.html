@@ -1,0 +1,22 @@
+<main class="shell">
+  <nav class="shell__nav">
+    <a class="shell__brand" routerLink="/autogestion">
+      <app-logo-entel-tv [compacto]="true"></app-logo-entel-tv>
+    </a>
+    <div class="shell__links">
+      <a routerLink="/autogestion" routerLinkActive="is-active">Mi Cuenta</a>
+      <a routerLink="/servicios-compras" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Servicios</a>
+      <a routerLink="/servicios-compras/paquetes" routerLinkActive="is-active">Paquetes</a>
+      <a routerLink="/servicios-compras/numero-servicio" routerLinkActive="is-active">Mi Numero</a>
+      <a routerLink="/servicios-compras/vigencia-compras" routerLinkActive="is-active">Mis Compras</a>
+    </div>
+    <button class="shell__tema" type="button" (click)="temaService.alternar()">
+      <span>{{ temaService.esOscuro() ? 'OSCURO' : 'CLARO' }}</span>
+      <b></b>
+    </button>
+  </nav>
+
+  <section class="shell__contenido">
+    <router-outlet></router-outlet>
+  </section>
+</main>

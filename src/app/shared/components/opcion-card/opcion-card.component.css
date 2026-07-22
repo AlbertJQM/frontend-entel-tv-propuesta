@@ -1,0 +1,68 @@
+.opcion-card {
+  min-height: 5.2rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  background: var(--app-card);
+  color: var(--app-text);
+  box-shadow: var(--app-shadow);
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.opcion-card:hover,
+.opcion-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--app-primary);
+  background: var(--app-primary-soft);
+  outline: none;
+}
+
+.opcion-card__icono {
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.45rem;
+  background: var(--app-primary-soft);
+  color: var(--app-primary);
+}
+
+.opcion-card__icono::before {
+  content: "⚙";
+  font-size: 1.25rem;
+}
+
+.opcion-card__icono[data-icono='football']::before { content: "⚽"; }
+.opcion-card__icono[data-icono='check']::before { content: "✓"; }
+.opcion-card__icono[data-icono='wallet']::before { content: "▣"; }
+.opcion-card__icono[data-icono='search']::before { content: "⌕"; }
+.opcion-card__icono[data-icono='password']::before { content: "🔐"; }
+.opcion-card__icono[data-icono='device']::before { content: "📱"; }
+
+.opcion-card__texto {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.opcion-card__texto small {
+  color: var(--app-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.opcion-card__texto strong {
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.opcion-card__texto span {
+  color: var(--app-muted);
+  font-size: 0.86rem;
+}

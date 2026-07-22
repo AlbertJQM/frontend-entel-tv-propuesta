@@ -1,0 +1,12 @@
+.form-page {
+  display: grid;
+  gap: 1.4rem;
+  width: min(100%, 44rem);
+  margin: 4rem auto 0;
+}
+
+.form-page__required {
+  margin: 0;
+  color: var(--app-text);
+  font-weight: 800;
+}
